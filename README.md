@@ -1,0 +1,94 @@
+# Tiny Status Service
+
+## Project Description
+Tiny Status Service is a lightweight REST API built using Python and Flask. It provides health checks, readiness checks, and application configuration details.
+
+## Features
+- Home API
+- Health API
+- Readiness API
+- Configuration API
+- Automated testing using Pytest
+- Docker containerization
+
+## Technologies Used
+- Python 3.12
+- Flask 3.1.3
+- Pytest
+- Docker
+
+## Project Structure
+```text
+tiny-status-service/
+│
+├── app.py
+├── requirements.txt
+├── Dockerfile
+├── README.md
+├── .gitignore
+└── tests/
+    └── test_app.py
+```
+
+## Installation
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+## Run Locally
+
+```bash
+python app.py
+```
+
+Application URL:
+
+`http://127.0.0.1:5000`
+
+## API Endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | / | Home |
+| GET | /health | Health check |
+| GET | /ready | Readiness check |
+| GET | /config | Configuration |
+
+## Run Automated Tests
+
+```bash
+python -m pytest -v
+```
+
+Expected result: 4 tests passed.
+
+## Docker Instructions
+
+Build Docker image:
+
+```bash
+docker build -t tiny-status-service .
+```
+
+Run Docker container:
+
+```bash
+docker run -d --name tiny-status-container -p 5000:5000 tiny-status-service
+```
+
+Check running containers:
+
+```bash
+docker ps
+```
+
+## Docker Application URL
+
+`http://127.0.0.1:5000`
+
+## Project Outcome
+
+Successfully developed and tested a Flask REST API with automated tests and Docker containerization.

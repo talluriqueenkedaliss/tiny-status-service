@@ -1,0 +1,5 @@
+
+Endpoint,Purpose,Success signal,Failure signal,Configuration
+/,Display service status,HTTP 200,Service unavailable,APP_VERSION
+/health,Check application health,HTTP 200,Service unavailable,PORT
+/ready,Check dependency availability,HTTP 200,HTTP 503,DEPENDENCY_FILE
