@@ -1,51 +1,68 @@
-
 # Tiny Status Service - Architecture
 
 ## 1. Overview
-The Tiny Status Service is a small web application built using Python and Flask.
 
-It provides three endpoints to check application status and dependency availability.
+Tiny Status Service is a lightweight REST API built using Python and Flask.
+
+It provides four endpoints to display service information, check application health, check readiness, and view configuration details.
 
 ## 2. Architecture Flow
 
-Browser
-   |
-   v
-Flask Application
-   |
-   |---- /       Home Status
-   |
-   |---- /health Health Check
-   |
-   |---- /ready  Readiness Check
-                    |
-                    v
-             Dependency File
-             data/dependency.txt
+```text
+                 Browser / API Client
+                         |
+                         v
+                  Flask Application
+                         |
+          +--------------+--------------+
+          |              |              |
+          v              v              v
+         /              /health        /ready
+      Home Status     Health Check   Readiness Check
+                         |
+                         v
+                  Application Status
+
+                  /config
+                     |
+                     v
+              Configuration Details
+```
 
 ## 3. Components
 
-- Python: Main programming language.
-- Flask: Web framework.
-- Home Endpoint: Displays service information.
-- Health Endpoint: Checks application health.
-- Readiness Endpoint: Checks dependency availability.
-- Logging: Records application events.
+- **Python:** Main programming language.
+- **Flask:** Web framework used to build REST API endpoints.
+- **Home Endpoint (/):** Displays welcome message and service status.
+- **Health Endpoint (/health):** Returns application health information.
+- **Readiness Endpoint (/ready):** Returns the current readiness status.
+- **Configuration Endpoint (/config):** Displays environment and debug configuration.
 
 ## 4. Configuration
 
-APP_VERSION = 1.0.0
-DEPENDENCY_FILE = data/dependency.txt
-PORT = 5000
+- Application name: tiny-status-service
+- Environment variable: APP_ENV
+- Default environment: development
+- Port: 5000
+- Debug mode: False
 
 ## 5. Expected Responses
 
-Home: HTTP 200
-Health: HTTP 200
-Ready: HTTP 200
-Dependency unavailable: HTTP 503
+| Endpoint | Expected HTTP Status |
+|---|---|
+| / | 200 OK |
+| /health | 200 OK |
+| /ready | 200 OK |
+| /config | 200 OK |
 
-## 6. Technology Versions
+## 6. Technology Stack
 
-Python: 3.12.0
-Flask: 3.1.3
+- Python 3.12
+- Flask 3.1.3
+- Docker
+
+## 7. Deployment
+
+The application is packaged into a Docker image and runs inside a Docker container.
+
+The container exposes port 5000 to make the API accessible to clients.
