@@ -24,8 +24,12 @@ tiny-status-service/
 ├── app.py
 ├── requirements.txt
 ├── Dockerfile
-├── README.md
+├── .dockerignore
+├── .env.example
 ├── .gitignore
+├── README.md
+├── architecture.md
+├── data/
 └── tests/
     └── test_app.py
 ```
