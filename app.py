@@ -1,4 +1,5 @@
 
+import os
 from flask import Flask, jsonify
 
 app = Flask(__name__)
@@ -9,12 +10,15 @@ def home():
         "message": "Welcome to Tiny Status Service!",
         "status": "running"
     })
+
+
 @app.route("/health")
 def health():
     return jsonify({
         "status": "healthy",
         "service": "tiny-status-service"
     })
+
 
 @app.route("/ready")
 def ready():
@@ -23,7 +27,6 @@ def ready():
         "service": "tiny-status-service"
     })
 
-import os
 
 @app.route("/config")
 def config():
@@ -33,5 +36,11 @@ def config():
         "debug": app.debug
     })
 
+
 if __name__ == "__main__":
-   app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(
+        host="0.0.0.0",
+        port=5000,
+        debug=False
+    )
+
