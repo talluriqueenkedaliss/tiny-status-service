@@ -1,3 +1,6 @@
+[![Tiny Status Service CI]
+[![Tiny Status Service CI](https://github.com/talluriqueenkedaliss/tiny-status-service/actions/workflows/ci.yml/badge.svg)](https://github.com/talluriqueenkedaliss/tiny-status-service/actions/workflows/ci.yml)
+(https://github.com/talluriqueenkedaliss/tiny-status-service/actions/workflows/ci.yml/badge.svg)](https://github.com/talluriqueenkedaliss/tiny-status-service/actions/workflows/ci.yml)
 # Tiny Status Service
 
 ## Project Description
@@ -96,3 +99,20 @@ docker ps
 ## Project Outcome
 
 Successfully developed and tested a Flask REST API with automated tests and Docker containerization.
+## API Endpoints
+
+| Endpoint | Description |
+|---|---|
+| / | Welcome message |
+| /health | Checks application health |
+| /ready | Checks application readiness |
+| /config | Displays application configuration |
+## Docker Verification
+
+The application was successfully tested inside a Docker container.
+
+- Container started successfully.
+- Port mapping: 5000:5000
+- Health endpoint: Passed
+- Readiness endpoint: Passed
+- Configuration endpoint: Passed
