@@ -60,7 +60,10 @@ def ready():
 def config():
     return jsonify({
         "service": "tiny-status-service",
+        "version": os.getenv("APP_VERSION", "1.0.0"),
         "environment": os.getenv("APP_ENV", "development"),
+        "dependency_file": os.getenv("DEPENDENCY_FILE", "data/dependency.txt"),
+        "port": int(os.getenv("PORT", 5000)),
         "debug": app.debug
     })
 
