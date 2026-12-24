@@ -1,8 +1,36 @@
 
 import os
-from flask import Flask, jsonify
+import logging
+import time
+from flask import Flask, jsonify, request, g
 
 app = Flask(__name__)
+
+# Configure logging
+logging.basicConfig(
+    level=os.getenv("LOG_LEVEL", "INFO").upper(),
+    format="%(asctime)s %(levelname)s %(message)s"
+)
+
+# Log every incoming request
+@app.before_request
+def before_request():
+    g.start_time = time.time()
+
+
+@app.after_request
+def after_request(response):
+    duration = time.time() - getattr(g, "start_time", time.time())
+
+    app.logger.info(
+        "%s %s - Status: %s - Duration: %.3fs",
+        request.method,
+        request.path,
+        response.status_code,
+        duration
+    )
+    return response
+
 
 @app.route("/")
 def home():
@@ -35,6 +63,24 @@ def config():
         "environment": os.getenv("APP_ENV", "development"),
         "debug": app.debug
     })
+
+
+# Handle page not found errors
+@app.errorhandler(404)
+def not_found(error):
+    app.logger.warning("Page not found: %s", request.path)
+    return jsonify({
+        "error": "Resource not found"
+    }), 404
+
+
+# Handle internal server errors
+@app.errorhandler(500)
+def internal_error(error):
+    app.logger.exception("Internal server error")
+    return jsonify({
+        "error": "Internal server error"
+    }), 500
 
 
 if __name__ == "__main__":

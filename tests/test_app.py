@@ -1,6 +1,15 @@
+import sys
+import os
+import pytest
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from app import app
-
+from app import app
+@pytest.fixture
+def client():
+    app.config["TESTING"] = True
+    with app.test_client() as client:
+        yield client
 def test_home():
     client = app.test_client()
     response = client.get("/")
@@ -24,3 +33,11 @@ def test_config():
     response = client.get("/config")
     assert response.status_code == 200
     assert response.json["service"] == "tiny-status-service"
+
+def test_invalid_endpoint(client):
+    response = client.get("/invalid")
+
+    assert response.status_code == 404
+    assert response.get_json() == {
+        "error": "Resource not found"
+    }
