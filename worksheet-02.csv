@@ -1,0 +1,11 @@
+Check,Item,Expected Result
+1,Docker image build,Image builds successfully
+2,Container startup,Container starts successfully
+3,Port mapping,Host port 5000 maps to container port 5000
+4,Environment variables,Configuration loads from environment
+5,Dependency file,data/dependency.txt is available
+6,Health endpoint,/health returns HTTP 200
+7,Readiness endpoint,/ready returns HTTP 200 when dependency is available
+8,Missing dependency,/ready returns HTTP 503 when dependency is unavailable
+9,Container restart,Container follows configured restart policy
+10,Secrets management,No secrets are stored in source code
