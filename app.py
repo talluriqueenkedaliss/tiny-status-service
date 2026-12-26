@@ -50,11 +50,22 @@ def health():
 
 @app.route("/ready")
 def ready():
+    dependency_file = os.getenv(
+        "DEPENDENCY_FILE",
+        "data/dependency.txt"
+    )
+
+    if not os.path.exists(dependency_file):
+        return jsonify({
+            "status": "not ready",
+            "service": "tiny-status-service",
+            "reason": "Dependency file not found"
+        }), 503
+
     return jsonify({
         "status": "ready",
         "service": "tiny-status-service"
-    })
-
+    }), 200
 
 @app.route("/config")
 def config():

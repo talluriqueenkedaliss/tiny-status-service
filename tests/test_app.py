@@ -41,3 +41,12 @@ def test_invalid_endpoint(client):
     assert response.get_json() == {
         "error": "Resource not found"
     }
+def test_ready_missing_dependency(client, monkeypatch, tmp_path):
+    missing_file = tmp_path / "missing_dependency.txt"
+
+    monkeypatch.setenv("DEPENDENCY_FILE", str(missing_file))
+
+    response = client.get("/ready")
+
+    assert response.status_code == 503
+    assert response.json["status"] == "not ready"
