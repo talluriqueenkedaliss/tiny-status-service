@@ -1,6 +1,6 @@
-[![Tiny Status Service CI]
+
 [![Tiny Status Service CI](https://github.com/talluriqueenkedaliss/tiny-status-service/actions/workflows/ci.yml/badge.svg)](https://github.com/talluriqueenkedaliss/tiny-status-service/actions/workflows/ci.yml)
-(https://github.com/talluriqueenkedaliss/tiny-status-service/actions/workflows/ci.yml/badge.svg)](https://github.com/talluriqueenkedaliss/tiny-status-service/actions/workflows/ci.yml)
+
 # Tiny Status Service
 
 ## Project Description
@@ -19,19 +19,25 @@ Tiny Status Service is a lightweight REST API built using Python and Flask. It p
 - Flask 3.1.3
 - Pytest
 - Docker
+- Gunicorn
+- GitHub Actions
+- Render
 
 ## Project Structure
 ```text
 tiny-status-service/
 │
+├── .github/
 ├── app.py
 ├── requirements.txt
-├── Dockerfile
+├── dockerfile
 ├── .dockerignore
 ├── .env.example
 ├── .gitignore
 ├── README.md
 ├── architecture.md
+├── worksheet-01.csv
+├── worksheet-02.csv
 ├── data/
 └── tests/
     └── test_app.py
@@ -51,9 +57,7 @@ pip install -r requirements.txt
 python app.py
 ```
 
-Application URL:
-
-`http://127.0.0.1:5000`
+Application URL: `http://127.0.0.1:5000`
 
 ## API Endpoints
 
@@ -70,7 +74,7 @@ Application URL:
 python -m pytest -v
 ```
 
-Expected result: 4 tests passed.
+Expected result: 5 tests passed.
 
 ## Docker Instructions
 
@@ -92,51 +96,31 @@ Check running containers:
 docker ps
 ```
 
-## Docker Application URL
+Docker application URL: `http://127.0.0.1:5000`
 
-`http://127.0.0.1:5000`
-
-## Project Outcome
-
-Successfully developed and tested a Flask REST API with automated tests and Docker containerization.
-## API Endpoints
-
-| Endpoint | Description |
-|---|---|
-| / | Welcome message |
-| /health | Checks application health |
-| /ready | Checks application readiness |
-| /config | Displays application configuration |
 ## Docker Verification
 
-The application was successfully tested inside a Docker container.
+The application was tested inside a Docker container.
 
 - Container started successfully.
 - Port mapping: 5000:5000
 - Health endpoint: Passed
 - Readiness endpoint: Passed
 - Configuration endpoint: Passed
+
 ## Live Deployment
 
 The Tiny Status Service is deployed on Render.
 
-Live URL:
-https://tiny-status-service.onrender.com
-
-## API Endpoints
-
-| Endpoint | Description |
-|---|---|
-| / | Home page |
-| /health | Health status |
-| /ready | Readiness status |
-| /config | Application configuration |
+Live URL: https://tiny-status-service.onrender.com
 
 ## Deployment Platform
+
 - Platform: Render
 - Runtime: Docker
 - Region: Singapore
 - Status: Live
 
-## Testing
-All four API endpoints were successfully tested.
+## Project Outcome
+
+Successfully developed and deployed a Flask REST API with automated testing and Docker containerization.
