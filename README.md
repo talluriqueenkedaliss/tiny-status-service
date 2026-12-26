@@ -116,3 +116,27 @@ The application was successfully tested inside a Docker container.
 - Health endpoint: Passed
 - Readiness endpoint: Passed
 - Configuration endpoint: Passed
+## Live Deployment
+
+The Tiny Status Service is deployed on Render.
+
+Live URL:
+https://tiny-status-service.onrender.com
+
+## API Endpoints
+
+| Endpoint | Description |
+|---|---|
+| / | Home page |
+| /health | Health status |
+| /ready | Readiness status |
+| /config | Application configuration |
+
+## Deployment Platform
+- Platform: Render
+- Runtime: Docker
+- Region: Singapore
+- Status: Live
+
+## Testing
+All four API endpoints were successfully tested.
